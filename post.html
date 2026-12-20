@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }} · {{ site.title | escape }}</title>
+  {% if page.summary and page.summary != empty %}
+  <meta name="description" content="{{ page.summary | escape }}">
+  {% endif %}
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%202048%202048%22%20width%3D%2248%22%20height%3D%2248%22%20aria-hidden%3D%22true%22%3E%3Crect%20width%3D%222048%22%20height%3D%222048%22%20fill%3D%22%23ffe24b%22%2F%3E%3Cpath%20fill%3D%22%23000%22%20d%3D%22M469.5%201358.3%20A371.5%20371.5%200%201%201%20893.9%20761%20L980.2%20847.4%20846.3%20981.3%20760%20895%20A182%20182%200%201%200%20622%201205.8%20Z%20M532.6%201382%201153.7%20760.9%20A371.5%20371.5%200%200%201%201515.5%20665.5%20L894%201287%20A371.5%20371.5%200%200%201%20532.6%201382%20Z%20M1578.5%20689.2%20A371.5%20371.5%200%201%201%201154%201286.9%20L1067.5%201200.5%201201.5%201066.5%201288%201153%20A182%20182%200%201%200%201425.7%20842%20Z%22%2F%3E%3C%2Fsvg%3E">
+  <style>
+    :root {
+      --ink: #141412;
+      --paper: #f9f9f6;
+      --sun: #ffe24b;
+      --rule: #cececa;
+      --gutter: clamp(1.25rem, 5.2vw, 6.5rem);
+      --period: 18s;
+      color-scheme: light;
+      background: var(--paper);
+      color: var(--ink);
+      font: 100%/1.4 "Helvetica Neue", Helvetica, Arial, "PingFang SC",
+        "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    *, *::before, *::after { box-sizing: border-box }
+    body, h1, p { margin: 0 }
+    svg { display: block }
+    ::selection { background: var(--sun); color: #000 }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      min-height: 100svh;
+      max-width: 124rem;
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+    .masthead, .colophon, .identity, .repo, .motion {
+      display: flex;
+      align-items: center;
+    }
+    .masthead, .colophon { justify-content: space-between; gap: 1rem }
+    .masthead {
+      padding-block: clamp(1.5rem, 2.75vw, 3.5rem);
+    }
+    .identity { white-space: nowrap; gap: clamp(.6rem, .9vw, 1.125rem) }
+    .identity svg {
+      width: clamp(2.5rem, 3.6vw, 3.875rem);
+      height: auto;
+      aspect-ratio: 1;
+    }
+    .name {
+      font-size: clamp(1.5rem, 2.05vw, 2.25rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -.04em;
+    }
+    .name-cn {
+      font-size: clamp(1rem, 1.24vw, 1.375rem);
+      font-weight: 600;
+      letter-spacing: .045em;
+      margin-top: .13em;
+    }
+
+    a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em }
+    a:focus-visible { outline: 2px solid; outline-offset: 4px }
+    .identity, .return { color: inherit; text-decoration: none }
+    .return {
+      display: inline-flex; align-items: center; min-height: 2.75rem;
+      font-size: .9375rem; font-weight: 500; white-space: nowrap;
+    }
+    .return:hover, .prose a:hover { text-decoration: underline; text-decoration-color: var(--sun); text-decoration-thickness: .2em }
+    .masthead { border-bottom: 1px solid var(--rule) }
+    main { flex: 1; min-width: 0 }
+    article { max-width: 47rem; margin: 0 auto; padding: clamp(3rem, 7vw, 7rem) 0; overflow-wrap: anywhere }
+    time { font-size: .9375rem; font-variant-numeric: tabular-nums; letter-spacing: .02em; color: #595954 }
+    time::before { content: ""; display: inline-block; width: .8rem; height: .8rem; background: var(--sun); margin-right: .7rem; border-radius: 50%; vertical-align: -.02em }
+    h1 { margin: 1.1rem 0 0; letter-spacing: -.035em; font-size: clamp(2rem,4vw,3.5rem); line-height: 1.27; font-weight: 600 }
+    .byline { margin-top: 1.3rem; color: #565651; font-size: 1rem }
+    .prose { margin-top: clamp(2.5rem,4vw,4.5rem); font-size: clamp(1.0625rem,1.4vw,1.1875rem); line-height: 1.94 }
+    .prose p, .prose figure, .prose ul, .prose ol, .prose blockquote { margin: 1.4em 0 }
+    .prose :is(h2,h3,h4) { line-height: 1.45; margin: 2em 0 .8em; font-weight: 600; letter-spacing: -.025em }
+    .prose h2 { font-size: 1.52em }
+    .prose h3 { font-size: 1.23em }
+    .prose :is(img,video,svg) { max-width: 100%; height: auto }
+    .prose img { display: block; margin-inline: auto }
+    .prose figcaption { text-align: center; color: #595954; font-size: .875rem; margin-top: .6rem }
+    .prose blockquote { padding: .1rem 0 .1rem 1.1rem; border-left: .2rem solid var(--sun); color: #494942 }
+    .prose blockquote p { margin: .25rem 0 }
+    .prose :is(ul,ol) { padding-left: 1.45em }
+    .prose hr { margin: 2.5rem 0; border: 0; border-top: 1px solid var(--rule) }
+    .prose pre, .prose table { display: block; max-width: 100%; overflow-x: auto; font-size: .9em }
+    .prose table { border-collapse: collapse }
+    .prose th, .prose td { border-bottom: 1px solid var(--rule); padding: .65em 1em; text-align: left; min-width: 5em }
+    .prose code { font-size: .9em; font-family: ui-monospace, monospace; background: #efefea; padding: .12em .3em }
+    .prose pre { padding: 1em; background: #efefea; line-height: 1.65 }
+    .prose pre code { padding: 0; font-size: inherit }
+    .colophon { border-top: 1px solid var(--rule); padding-block: 1.3rem; color: #555550 }
+    .colophon small { font-size: .875rem }
+    @media (max-width: 47.99rem), (max-aspect-ratio: 9/10) {
+      :root { --gutter: clamp(1.2rem, 6.15vw, 4rem) }
+      .masthead { padding-block: 1.1rem }
+      .identity svg { width: clamp(2.125rem, 8.8vw, 2.8rem) }
+      .identity { gap: .5rem }
+      .name { font-size: clamp(1.25rem, 5.3vw, 1.6rem) }
+      .name-cn, .return { font-size: .875rem }
+      .colophon { padding-block: 1rem }
+    }
+    @media (max-width: 21rem) { .identity { gap: .375rem } .masthead, .colophon { flex-wrap: wrap; gap: .5rem } }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <a class="identity" href="{{ '/' | relative_url | escape }}" aria-label="无限演化首页">
+      <!-- 根据提供的 2048 × 2048 头像描摹，保留原有方形底色与斜切。 -->
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2048 2048" width="48" height="48" aria-hidden="true"><rect width="2048" height="2048" fill="#ffe24b"/><path fill="#000" d="M469.5 1358.3 A371.5 371.5 0 1 1 893.9 761 L980.2 847.4 846.3 981.3 760 895 A182 182 0 1 0 622 1205.8 Z M532.6 1382 1153.7 760.9 A371.5 371.5 0 0 1 1515.5 665.5 L894 1287 A371.5 371.5 0 0 1 532.6 1382 Z M1578.5 689.2 A371.5 371.5 0 1 1 1154 1286.9 L1067.5 1200.5 1201.5 1066.5 1288 1153 A182 182 0 1 0 1425.7 842 Z"/></svg>
+      <span class="name" lang="en">Infinity</span>
+      <span class="name-cn">无限演化</span>
+    </a>
+    <a class="return" href="{{ '/' | relative_url | escape }}#articles">文章目录</a>
+  </header>
+  <main>
+    <article>
+      <header>
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time>
+        <h1>{{ page.title | escape }}</h1>
+        {% if page.author and page.author != empty %}
+        <p class="byline">{{ page.author | escape }}</p>
+        {% endif %}
+      </header>
+      <div class="prose">
+        {{ content }}
+      </div>
+    </article>
+  </main>
+  <footer class="colophon">
+    <small lang="en">© {{ site.time | date: "%Y" }} Infinity</small>
+    <a class="return" href="{{ '/' | relative_url | escape }}#articles">返回文章目录</a>
+  </footer>
+</body>
+</html>

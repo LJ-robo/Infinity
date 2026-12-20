@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!doctype html>
 <html lang="zh-CN">
 <head>
@@ -74,7 +77,7 @@
     }
     .repo span { background: linear-gradient(var(--sun),var(--sun)) no-repeat 0 95% / 0 28% }
     .repo:hover span, .repo:focus-visible span { background-size: 100% 28% }
-    .repo:focus-visible, #play:focus-visible ~ footer .motion {
+    .repo:focus-visible {
       outline: 2px solid var(--ink);
       outline-offset: 5px;
     }
@@ -128,7 +131,7 @@
       font-weight: 500;
       letter-spacing: .055em;
     }
-    #play {
+    #play, #quiet {
       position: absolute;
       width: 1px;
       height: 1px;
@@ -137,15 +140,9 @@
       margin: 0;
     }
     .motion svg { border-radius: 50% }
-    .motion .stop, #play:checked ~ footer .start { display: none }
-    #play:checked ~ footer .stop { display: inline }
-    .motion:hover svg, #play:checked ~ footer .motion svg { background: var(--sun) }
-
-    /* 默认停在封面位置。前后两层共用一条等速轨迹，让圆点从交叉处下方通过。 */
     .tracer { stroke: none; animation: orbit var(--period) linear infinite paused }
     .near { animation: orbit var(--period) linear infinite paused,
                        depth var(--period) step-end infinite paused }
-    #play:checked ~ main .tracer { animation-play-state: running }
     @keyframes depth {
       0%, 82%, 100% { visibility: visible }
       34% { visibility: hidden }
@@ -209,6 +206,117 @@
       body { min-height: 0; padding: 0 }
       .motion, #play { display: none }
       .tracer { animation: none }
+    }
+
+    /* 封面保留一屏，文章目录在其下自然展开。 */
+    .opening {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      min-height: 100svh;
+    }
+    a { color: inherit }
+    a:focus-visible { outline: 2px solid var(--ink); outline-offset: 5px }
+    .jump, .back {
+      min-height: 2.75rem;
+      display: inline-flex;
+      align-items: center;
+      gap: .7rem;
+      font-weight: 500;
+      font-size: .875rem;
+      letter-spacing: .05em;
+      text-decoration: none;
+    }
+    .jump:hover, .back:hover { text-decoration: underline; text-underline-offset: .35em }
+    .motion .stop, .still-control, #quiet { display: none }
+    .motion:hover svg { background: var(--sun) }
+    @media (prefers-reduced-motion: no-preference) {
+      #play:checked ~ .cover .tracer { animation-play-state: running }
+      #play:checked ~ .colophon .start { display: none }
+      #play:checked ~ .colophon .stop { display: inline }
+      #play:checked ~ .colophon .motion svg { background: var(--sun) }
+      #play:focus-visible ~ .colophon .motion { outline: 2px solid; outline-offset: 4px }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #play, .auto-control { display: none }
+      #quiet { display: block }
+      .still-control { display: flex }
+      #quiet:checked ~ .cover .tracer { animation-play-state: running }
+      #quiet:checked ~ .colophon .start { display: none }
+      #quiet:checked ~ .colophon .stop { display: inline }
+      #quiet:checked ~ .colophon .motion svg { background: var(--sun) }
+      #quiet:focus-visible ~ .colophon .motion { outline: 2px solid; outline-offset: 4px }
+    }
+
+    .journal {
+      display: grid;
+      grid-template-columns: minmax(12rem, 25%) minmax(0, 1fr);
+      gap: 3vw;
+      align-items: start;
+      padding-block: clamp(4.5rem, 8vw, 10rem) clamp(6rem, 10vw, 12rem);
+      scroll-margin-top: 1.5rem;
+    }
+    .journal h2 {
+      margin: 0;
+      font-size: clamp(2.1rem, 3.5vw, 4.25rem);
+      font-weight: 550;
+      letter-spacing: -.055em;
+      line-height: 1.16;
+    }
+    .journal h2 em {
+      display: block;
+      font: italic .79em/1.1 "Times New Roman", Times, serif;
+      letter-spacing: -.035em;
+      margin-top: .08em;
+    }
+    .empty {
+      display: flex;
+      align-items: center;
+      gap: clamp(2rem, 5vw, 7rem);
+      justify-content: space-between;
+      min-height: 8rem;
+      color: #575751;
+      letter-spacing: .08em;
+      white-space: nowrap;
+    }
+    .empty svg { min-width: 0; width: 100%; height: auto; color: var(--ink) }
+    .entries { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ink) }
+    .entries li { border-bottom: 1px solid var(--rule) }
+    .entry {
+      display: grid;
+      grid-template-columns: minmax(7.25rem, 19%) minmax(0, 1fr);
+      align-items: baseline;
+      gap: 1.5rem;
+      padding-block: clamp(1.6rem, 2.6vw, 3rem);
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+    .entry time {
+      font-size: .9375rem;
+      letter-spacing: .015em;
+      font-variant-numeric: tabular-nums;
+      color: #5e5e59;
+    }
+    .entry h3 { font-size: clamp(1.35rem, 1.95vw, 2.35rem); margin: 0; font-weight: 550; line-height: 1.45 }
+    .entry p { margin-top: .7rem; color: #5e5e59; font-size: 1rem; line-height: 1.8; max-width: 44em }
+    .entry:is(:hover,:focus-visible) h3 span {
+      background: linear-gradient(transparent 75%, var(--sun) 75%, var(--sun) 96%, transparent 96%);
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+    @media (max-width: 47.99rem), (max-aspect-ratio: 9/10) {
+      .journal { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; padding-block: 3.5rem 5rem }
+      .journal h2 em { display: inline; margin-left: .38em }
+      .empty { flex-direction: column; justify-content: center; gap: 1.5rem; padding: 1.25rem 0 }
+      .empty svg { max-width: 32rem }
+      .entry { grid-template-columns: minmax(0, 1fr); gap: .55rem }
+      .entry time { font-size: .875rem }
+    }
+    @media print {
+      .opening { min-height: 0 }
+      .opening .colophon, #quiet, .back { display: none }
+      .journal { padding-block: 2rem }
+      .entries li { break-inside: avoid }
     }
 
     @keyframes orbit {
@@ -377,6 +485,8 @@
   </style>
 </head>
 <body>
+<main>
+<div class="opening" id="top">
   <header class="masthead">
     <div class="identity">
       <!-- 根据提供的 2048 × 2048 头像描摹，保留原有方形底色与斜切。 -->
@@ -390,8 +500,9 @@
     </a>
   </header>
 
-  <input id="play" type="checkbox" role="switch" aria-label="播放轨迹" autocomplete="off">
-  <main>
+  <!-- 两个原生开关按系统偏好互斥显示，无需脚本。 -->
+  <input id="play" type="checkbox" role="switch" aria-label="轨迹动画" autocomplete="off" checked>
+  <input id="quiet" type="checkbox" role="switch" aria-label="轨迹动画" autocomplete="off">
     <section class="cover" aria-labelledby="headline">
       <div class="statement">
         <h1 id="headline" lang="en"><span>The most</span> <span>important things</span> <span>in <em>embodied AI.</em></span></h1>
@@ -472,16 +583,59 @@
       </div>
     </section>
 
-    <!-- 首篇内容发布后，可以在这里加入文章列表。每条只需日期与真实标题链接。 -->
-  </main>
-
-  <footer class="colophon">
-    <small lang="en">© 2026 Infinity</small>
-    <label class="motion" for="play">
+  <div class="colophon">
+    <a class="jump" href="#articles">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="18" viewBox="0 0 22 18" aria-hidden="true">
+        <path d="M1 3H21 M1 9H21 M1 15H14" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+      文章目录
+    </a>
+    <label class="motion auto-control" for="play">
       <span class="start">播放轨迹</span>
       <span class="stop">暂停轨迹</span>
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><circle cx="16" cy="16" r="15.25" stroke="currentColor" stroke-width="1.1" fill="none"/><path class="start" d="M13 10.5 21.5 16 13 21.5Z" fill="currentColor"/><path class="stop" d="M13 11v10m6-10v10" stroke="currentColor" stroke-width="2.4"/></svg>
     </label>
-  </footer>
+    <label class="motion still-control" for="quiet">
+      <span class="start">播放轨迹</span>
+      <span class="stop">暂停轨迹</span>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><circle cx="16" cy="16" r="15.25" stroke="currentColor" stroke-width="1.1" fill="none"/><path class="start" d="M13 10.5 21.5 16 13 21.5Z" fill="currentColor"/><path class="stop" d="M13 11v10m6-10v10" stroke="currentColor" stroke-width="2.4"/></svg>
+    </label>
+  </div>
+</div>
+
+  <section class="journal" id="articles" aria-labelledby="articles-title" tabindex="-1">
+    <h2 id="articles-title">文章 <em lang="en">Articles</em></h2>
+    {% if site.posts.size > 0 %}
+    <ul class="entries">
+      {% for post in site.posts %}
+      <li>
+        <a class="entry" href="{{ post.url | relative_url | escape }}">
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+          <div>
+            <h3><span>{{ post.title | escape }}</span></h3>
+            {% if post.summary and post.summary != empty %}
+            <p>{{ post.summary | escape }}</p>
+            {% endif %}
+          </div>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <div class="empty">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 148" aria-hidden="true" focusable="false">
+          <path fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" d="M2 74 C144 74 149 74.0 229 74.0 S359 74.0 451 74.0 S533 74 678 74 M2 74 C144 74 149 69.0 229 69.0 S359 79.0 451 79.0 S533 74 678 74 M2 74 C144 74 149 64.0 229 64.0 S359 84.0 451 84.0 S533 74 678 74 M2 74 C144 74 149 59.0 229 59.0 S359 89.0 451 89.0 S533 74 678 74 M2 74 C144 74 149 54.0 229 54.0 S359 94.0 451 94.0 S533 74 678 74 M2 74 C144 74 149 49.0 229 49.0 S359 99.0 451 99.0 S533 74 678 74 M2 74 C144 74 149 44.0 229 44.0 S359 104.0 451 104.0 S533 74 678 74 M2 74 C144 74 149 39.0 229 39.0 S359 109.0 451 109.0 S533 74 678 74 M2 74 C144 74 149 34.0 229 34.0 S359 114.0 451 114.0 S533 74 678 74 M2 74 C144 74 149 29.0 229 29.0 S359 119.0 451 119.0 S533 74 678 74 M2 74 C144 74 149 24.0 229 24.0 S359 124.0 451 124.0 S533 74 678 74 M2 74 C144 74 149 19.0 229 19.0 S359 129.0 451 129.0 S533 74 678 74 M2 74 C144 74 149 14.0 229 14.0 S359 134.0 451 134.0 S533 74 678 74 M2 74 C144 74 149 9.0 229 9.0 S359 139.0 451 139.0 S533 74 678 74 M2 74 C144 74 149 4.0 229 4.0 S359 144.0 451 144.0 S533 74 678 74"/>
+          <circle cx="274" cy="46" r="16" fill="#ffe24b"/>
+        </svg>
+        <p>暂无文章</p>
+    </div>
+    {% endif %}
+  </section>
+</main>
+
+<footer class="colophon">
+  <small lang="en">© {{ site.time | date: "%Y" }} Infinity</small>
+  <a class="back" href="#top">返回顶部</a>
+</footer>
 </body>
 </html>

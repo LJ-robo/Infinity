@@ -1,0 +1,16 @@
+title: "Infinity 无限演化"
+url: "https://lj-robo.github.io"
+baseurl: "/Infinity"
+lang: zh-CN
+timezone: Asia/Shanghai
+future: false
+markdown: kramdown
+
+# 固定文章路径。以后增设分类也不会改动旧链接。
+permalink: /articles/:year/:month/:day/:title/
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
